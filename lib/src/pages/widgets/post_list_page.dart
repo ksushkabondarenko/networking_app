@@ -2,14 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'block/post_bloc.dart';
 
-class PostListPage extends StatefulWidget {
-  const PostListPage({super.key});
+class PostListPage extends StatelessWidget {
+  //const PostListPage({super.key});
 
-  @override
-  State<PostListPage> createState() => _PostListPageState();
-}
-
-class _PostListPageState extends State<PostListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,9 +12,9 @@ class _PostListPageState extends State<PostListPage> {
         body: BlocBuilder<PostBloc, PostState>(builder: (context, state) {
           switch (state.status) {
             case PostStatus.initial:
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
             case PostStatus.failure:
               return Center(
                 child: Text("Error",
@@ -58,7 +53,7 @@ class _PostListPageState extends State<PostListPage> {
                   Text(
                     '1 ' + post.name,
                     textAlign: TextAlign.left,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 20.0,
                       color: Colors.white,
                     ),
@@ -66,7 +61,7 @@ class _PostListPageState extends State<PostListPage> {
                   Text(
                     '\$' + (post.priceUsd).toStringAsFixed(2),
                     textAlign: TextAlign.right,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 20.0,
                       color: Colors.white,
                     ),

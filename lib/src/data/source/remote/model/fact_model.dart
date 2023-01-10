@@ -4,13 +4,12 @@ class Post {
   final String? _assetId;
   final String? _name;
   final int? _typeIsCrypto;
-  final double? _priceUsd;
-
+  final num? _priceUsd;
 
   String? get assetId => _assetId;
   String? get name => _name;
   int? get typeIsCrypto => _typeIsCrypto;
-  double? get priceUsd => _priceUsd;
+  num? get priceUsd => _priceUsd;
 
   Post.fromJson(Map<String, dynamic> json)
       : this._assetId = json["assetId"] ?? '',
