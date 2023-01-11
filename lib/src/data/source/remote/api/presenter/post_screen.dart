@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:networking_app/src/data/repository.dart';
+import 'package:networking_app/src/data/source/remote/api/presenter/post_contract.dart';
 import 'package:networking_app/src/data/source/remote/api/presenter/post_presenter.dart';
 import 'package:networking_app/src/data/source/remote/post_list.dart';
 
@@ -23,15 +24,15 @@ class PostList extends StatefulWidget {
 
 class _PostListState extends State<PostList> implements PostListViewContract {
   late PostListPresenter _presenter;
-  late bool _isSearching;
-  late bool _isError;
+
+  @override
+  late PostStatus postStatus;
 
   @override
   void initState() {
     super.initState();
-    _isSearching = true;
-    _isError = false;
-    _presenter.loadContacts();
+    postStatus = PostStatus.initial;
+    _presenter.loadPost();
   }
 
   _PostListState() {
@@ -41,41 +42,40 @@ class _PostListState extends State<PostList> implements PostListViewContract {
   @override
   void onErrorPostResult() {
     setState(() {
-      _isSearching = false;
-      _isError = true;
+      postStatus = PostStatus.failure;
     });
   }
 
   @override
   void onSuccesPostResult() {
     setState(() {
-      _isError = false;
-      _isSearching = false;
+      postStatus = PostStatus.success;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_isSearching) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    } else if (_isError) {
-      return Center(
-        child: Text("Error",
-            textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .headline4
-                ?.copyWith(color: Colors.red)),
-      );
-    } else {
-      return ListView.builder(
-        itemCount: _presenter.postList.length,
-        itemBuilder: (context, index) {
-          return _buildPostItem(_presenter.postList.posts[index]);
-        },
-      );
+    switch (postStatus) {
+      case PostStatus.initial:
+        return const Center(
+          child: CircularProgressIndicator(),
+        );
+      case PostStatus.failure:
+        return Center(
+          child: Text("Error",
+              textAlign: TextAlign.center,
+              style: Theme.of(context)
+                  .textTheme
+                  .headline4
+                  ?.copyWith(color: Colors.red)),
+        );
+      case PostStatus.success:
+        return ListView.builder(
+          itemCount: _presenter.postList.length,
+          itemBuilder: (context, index) {
+            return _buildPostItem(_presenter.postList.posts[index]);
+          },
+        );
     }
   }
 

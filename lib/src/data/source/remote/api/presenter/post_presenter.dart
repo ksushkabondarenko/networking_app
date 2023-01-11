@@ -1,10 +1,6 @@
 import 'package:networking_app/src/data/repository.dart';
+import 'package:networking_app/src/data/source/remote/api/presenter/post_contract.dart';
 import 'package:networking_app/src/data/source/remote/post_list.dart';
-
-abstract class PostListViewContract {
-  void onSuccesPostResult();
-  void onErrorPostResult();
-}
 
 class PostListPresenter {
   final PostListViewContract _view;
@@ -15,7 +11,7 @@ class PostListPresenter {
     _repository = Repository();
   }
 
-  Future<void> loadContacts() async {
+  Future<void> loadPost() async {
     try {
       postList = await _repository.fetchPosts();
       return _view.onSuccesPostResult();
