@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:networking_app/src/data/source/remote/model/fact_model.dart';
 
 class PostList {

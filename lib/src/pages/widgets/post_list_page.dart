@@ -17,16 +17,16 @@ class _PostListPageState extends State<PostListPage> {
         body: BlocBuilder<PostBloc, PostState>(builder: (context, state) {
           switch (state.status) {
             case PostStatus.initial:
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
             case PostStatus.failure:
               return Center(
                 child: Text("Error",
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .titleLarge
                         ?.copyWith(color: Colors.red)),
               );
             case PostStatus.success:
@@ -56,17 +56,17 @@ class _PostListPageState extends State<PostListPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '1 ' + post.name,
+                    '1 ${post.name}',
                     textAlign: TextAlign.left,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 20.0,
                       color: Colors.white,
                     ),
                   ),
                   Text(
-                    '\$' + (post.priceUsd).toStringAsFixed(2),
+                    '\$ ${(post.priceUsd).toStringAsFixed(2)}',
                     textAlign: TextAlign.right,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 20.0,
                       color: Colors.white,
                     ),

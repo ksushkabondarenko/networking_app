@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:networking_app/src/data/repository.dart';
 import 'package:networking_app/src/pages/widgets/post_list_page.dart';
 
 import 'src/pages/widgets/block/post_bloc.dart';

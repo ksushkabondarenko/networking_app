@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 class Post {
   final String? _assetId;
   final String? _name;
@@ -13,8 +11,8 @@ class Post {
   double? get priceUsd => _priceUsd;
 
   Post.fromJson(Map<String, dynamic> json)
-      : this._assetId = json["assetId"] ?? '',
-        this._name = json["name"] ?? '',
-        this._typeIsCrypto = json["type_is_crypto"] ?? 0,
-        this._priceUsd = json["price_usd"] ?? 0.0;
+      : _assetId = json["assetId"] ?? '',
+        _name = json["name"] ?? '',
+        _typeIsCrypto = json["type_is_crypto"] ?? 0,
+        _priceUsd = json["price_usd"] ?? 0.0;
 }
