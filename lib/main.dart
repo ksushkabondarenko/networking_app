@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:bloc/bloc.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:networking_app/src/data/repository.dart';
 import 'package:networking_app/src/data/source/remote/api/presenter/post_screen.dart';
-import 'package:networking_app/src/pages/widgets/post_list_page.dart';
-
-import 'src/pages/widgets/block/post_bloc.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({key});
+  const MyApp({
+    super.key,
+  });
 
   // This widget is the root of your application.
   @override
@@ -23,6 +19,6 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           primarySwatch: Colors.blueGrey,
         ),
-        home: PostPage());
+        home: const PostPage());
   }
 }
