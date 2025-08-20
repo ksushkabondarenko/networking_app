@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:networking_app/src/data/repository.dart';
 import 'package:networking_app/src/data/source/remote/api/presenter/post_contract.dart';
 import 'package:networking_app/src/data/source/remote/api/presenter/post_presenter.dart';
-import 'package:networking_app/src/data/source/remote/post_list.dart';
 
 class PostPage extends StatelessWidget {
+  const PostPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text("CURRENCY CONVERTER"),
+          title: const Text("CURRENCY CONVERTER"),
         ),
-        body: PostList());
+        body: const PostList());
   }
 }
 
@@ -19,6 +19,7 @@ class PostList extends StatefulWidget {
   const PostList({Key? key}) : super(key: key);
 
   @override
+  // ignore: library_private_types_in_public_api
   _PostListState createState() => _PostListState();
 }
 
@@ -66,7 +67,7 @@ class _PostListState extends State<PostList> implements PostListViewContract {
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
-                  .headline4
+                  .bodyLarge
                   ?.copyWith(color: Colors.red)),
         );
       case PostStatus.success:
@@ -95,7 +96,7 @@ class _PostListState extends State<PostList> implements PostListViewContract {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '1 ' + post.name,
+                    '1 ${post.name}',
                     textAlign: TextAlign.left,
                     style: const TextStyle(
                       fontSize: 20.0,
@@ -103,7 +104,7 @@ class _PostListState extends State<PostList> implements PostListViewContract {
                     ),
                   ),
                   Text(
-                    '\$' + (post.priceUsd).toStringAsFixed(2),
+                    '\$ ${(post.priceUsd).toStringAsFixed(2)}',
                     textAlign: TextAlign.right,
                     style: const TextStyle(
                       fontSize: 20.0,

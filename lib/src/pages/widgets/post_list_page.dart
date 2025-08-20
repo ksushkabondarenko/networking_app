@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'block/post_bloc.dart';
 
 class PostListPage extends StatelessWidget {
-  //const PostListPage({super.key});
+  const PostListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class PostListPage extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .bodyLarge
                         ?.copyWith(color: Colors.red)),
               );
             case PostStatus.success:
@@ -51,7 +51,7 @@ class PostListPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '1 ' + post.name,
+                    '1 ${post.name}',
                     textAlign: TextAlign.left,
                     style: const TextStyle(
                       fontSize: 20.0,
@@ -59,7 +59,7 @@ class PostListPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '\$' + (post.priceUsd).toStringAsFixed(2),
+                    '\$ ${(post.priceUsd).toStringAsFixed(2)}',
                     textAlign: TextAlign.right,
                     style: const TextStyle(
                       fontSize: 20.0,

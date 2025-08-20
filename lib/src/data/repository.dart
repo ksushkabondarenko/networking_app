@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:networking_app/src/data/source/remote/post_list.dart';
 
-const apiKey = '734ED9F0-CF2F-4CE2-87EA-0017171FDED2';
+const apiKey = '52c3ea28-5bc1-43ee-bde6-6e12a5099df8';
 
 class Repository {
   Future<PostList> fetchPosts() async {
@@ -12,7 +12,7 @@ class Repository {
     if (response.statusCode == 200) {
       return PostList.fromJson(json.decode(response.body));
     } else {
-      throw Exception("failed request");
+      throw Exception("failed request - ${response.body}");
     }
   }
 }
